@@ -1,32 +1,84 @@
 # Smart Student Bus Tracking and Management System
 
-## Run
-Needs Node.js 20.9+ and MongoDB (local, or a MongoDB Atlas connection string).
+A web app that lets students follow their college bus on a live map and get breakdown alerts.
+College project, QIS College of Engineering and Technology, Ongole.
 
-    cd server && npm install && cp .env.example .env   # edit .env
-    npm run seed                                       # erases and reloads demo data
-    npm run dev
-    # second terminal
-    cd client && npm install && npm run dev
+## Features
+
+| Role | What they can do |
+|---|---|
+| Student | Register, search and select a bus, see live location, estimated arrival and nearby stops, get alerts, report issues |
+| Driver | Start and end trips, share live or simulated GPS, update status, report breakdowns, delays and alternative buses |
+| Admin | Manage students, drivers, buses, routes, stops and departure times, watch all buses, send notifications |
+
+## Tech stack
+
+- **Frontend:** React, Vite, Tailwind CSS, Leaflet with OpenStreetMap
+- **Backend:** Node.js, Express, Socket.IO
+- **Database:** MongoDB with Mongoose
+- **Security:** bcrypt password hashing, JWT login, role-based access
+
+## How it works
+
+```mermaid
+flowchart LR
+  D[Driver] -->|GPS and status| S[Node server]
+  S -->|live updates and alerts| P[Student]
+  A[Admin] <--> S
+  S <--> DB[(MongoDB)]
+```
+
+## Getting started
+
+**You need:** Node.js (LTS), MongoDB Community Server and an internet connection.
+
+**Windows:** double-click `start.bat`. It installs everything, loads demo data and opens the app.
+
+**Manual setup:**
+
+```bash
+cd server
+npm install
+cp .env.example .env   # Windows: copy .env.example .env
+# edit .env: set JWT_SECRET and SEED_PASSWORD
+npm run seed           # warning: erases existing data
+npm run dev
+
+# in a second terminal
+cd client
+npm install
+npm run dev
+```
 
 Open http://localhost:5173
 
-## Demo accounts
-admin, driver1, driver2, student1. Password: your SEED_PASSWORD.
+## Demo accounts (local use only)
 
-## Test
-1. Log in as student1 in one tab and driver1 in another.
-2. Driver: Start trip, then Run simulated GPS. The student map moves.
-3. Driver: set breakdown with a reason. The student sees a warning.
+`admin`, `driver1`, `driver2`, `student1`
 
-## API
-POST /api/register, /api/login, /api/notices; GET /api/buses, /api/notices; PUT /api/my-bus; PATCH /api/bus
-Socket events: location (driver to server), bus:update and alert (server to client)
+With `start.bat` the password is `Student@123`. With manual setup it is your `SEED_PASSWORD`.
+Use a different password for any online deployment.
 
-## Upload to GitHub
-Create an empty repository on GitHub, then:
+## Try the demo
 
-    git init && git add . && git commit -m "Smart bus tracking: core"
-    git branch -M main
-    git remote add origin https://github.com/YOUR_USERNAME/smart-bus.git
-    git push -u origin main
+1. Log in as `student1` in one window and `driver1` in another.
+2. As the driver, click **Start trip**, then **Run simulated GPS**.
+3. Watch the bus move on the student's map.
+4. Set the status to **breakdown** with a reason. The student sees a warning.
+
+## Project structure
+
+```
+client/src/    React pages, map and admin screens
+server/src/    API, Socket.IO, database models and seed data
+REPORT.md      Project report outline and diagrams
+start.bat      One-click start for Windows
+```
+
+## Limitations
+
+- Arrival times are estimates and ignore traffic.
+- The driver's page must stay open to share location.
+- Live GPS on phones needs HTTPS.
+- Forgotten passwords are reset by the admin.
+- Sample stops are approximate and should be replaced with real routes.
