@@ -1,0 +1,2 @@
+{"name":"bus-server","type":"module","scripts":{"dev":"node --env-file=.env --watch src/server.js","start":"node --env-file=.env src/server.js","seed":"node --env-file=.env src/seed.js"},
+"dependencies":{"bcryptjs":"^2.4.3","cors":"^2.8.5","express":"^5.1.0","jsonwebtoken":"^9.0.2","mongoose":"^8.9.0","socket.io":"^4.8.1"}}
